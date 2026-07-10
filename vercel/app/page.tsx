@@ -24,8 +24,17 @@ type BuiltProject = {
 const PATH_OF_THE_FIST_TITLE = "Path Of The Fist | AI-Powered Esports Commentator";
 const G_MCP_TITLE = "G-MCP | Model Context Protocol Server for Godot";
 const DELTABENCH2D_TITLE = "DeltaBench2D | 2D Game Development Benchmark Suite";
+const ECHO_AI_TITLE = "Echo AI | SupportOps QA Command Center";
 
 const projects: BuiltProject[] = [
+  {
+    title: ECHO_AI_TITLE,
+    subtitle:
+      "Next.js, TypeScript, React, PostgreSQL, Prisma, DeepSeek, Vitest, Playwright.",
+    details:
+      "A SupportOps QA Command Center for evaluating AI-assisted customer support workflows against gold datasets, deterministic guardrails, model comparisons, and exportable reports before they touch real customer interactions.",
+    link: "https://echo-ai-support.vercel.app",
+  },
   {
     title: "GenreSense | ML-Powered Music Recommendation Engine",
     subtitle: "Python (Flask), Scikit-Learn, Pandas, Spotify API, PostgreSQL.",
@@ -1096,6 +1105,110 @@ const VR_PAGES = [
   },
 ] as const;
 
+const ECHO_AI_PAGES = [
+  {
+    title: "Overview",
+    content: (
+      <div className="space-y-2">
+        <p>
+          <span className="font-semibold text-[#1A1A1A]">Project:</span> Echo AI
+          SupportOps QA Command Center
+        </p>
+        <p>
+          In a previous role as a software engineer at a real estate company, I
+          built a facilities management system and saw how important reliable
+          support operations are. That experience inspired this application for
+          evaluating AI-assisted customer support workflows before trusting them
+          with real customer interactions.
+        </p>
+        <p>
+          The project explores a practical AI engineering question: how do we
+          measure, constrain, and improve AI systems before introducing them into
+          real operational workflows?
+        </p>
+      </div>
+    ),
+  },
+  {
+    title: "Evaluation Workflow",
+    content: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          Evaluates AI performance against a curated gold dataset of support
+          scenarios.
+        </li>
+        <li>
+          Measures category, customer intent, and recommended-action accuracy.
+        </li>
+        <li>
+          Compares model behavior and prompt versions so changes can be assessed
+          before deployment.
+        </li>
+        <li>
+          Surfaces case-level failures and recurring patterns for deeper review.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    title: "Safety & Reporting",
+    content: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          Applies deterministic safety guardrails around sensitive operational
+          actions.
+        </li>
+        <li>
+          Treats validation as part of the product, not as a one-time demo step.
+        </li>
+        <li>
+          Exports evaluation reports for further analysis and auditability.
+        </li>
+        <li>
+          Reflects my engineering approach: understand the operational problem,
+          build with safety in mind, and create measurable ways to validate
+          whether a system actually works.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    title: "Stack",
+    content: (
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-[0.9rem]">
+          <tbody className="text-[#4A4A4A]">
+            <tr className="border-b border-[#F1F5F9] align-top">
+              <td className="px-2 py-2 font-semibold text-[#1A1A1A]">
+                Frontend
+              </td>
+              <td className="px-2 py-2">Next.js, React, TypeScript</td>
+            </tr>
+            <tr className="border-b border-[#F1F5F9] align-top">
+              <td className="px-2 py-2 font-semibold text-[#1A1A1A]">
+                Data layer
+              </td>
+              <td className="px-2 py-2">PostgreSQL, Prisma</td>
+            </tr>
+            <tr className="border-b border-[#F1F5F9] align-top">
+              <td className="px-2 py-2 font-semibold text-[#1A1A1A]">
+                AI layer
+              </td>
+              <td className="px-2 py-2">DeepSeek, prompt/version evaluation</td>
+            </tr>
+            <tr className="align-top">
+              <td className="px-2 py-2 font-semibold text-[#1A1A1A]">
+                Validation
+              </td>
+              <td className="px-2 py-2">Vitest, Playwright</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    ),
+  },
+] as const;
+
 
 const PATH_OF_THE_FIST_PAGES = [
   {
@@ -1431,7 +1544,9 @@ export default function Home() {
   }, [projectModal?.title]);
 
   const projectDetailPages =
-    projectModal?.title === GENRESENSE_TITLE
+    projectModal?.title === ECHO_AI_TITLE
+      ? ECHO_AI_PAGES
+      : projectModal?.title === GENRESENSE_TITLE
       ? GENRESENSE_PAGES
       : projectModal?.title === FORMA_TITLE
         ? FORMA_PAGES
@@ -1574,6 +1689,14 @@ export default function Home() {
                 className="inline-block rounded-md bg-[#1DB954] px-5 py-2.5 text-[0.95rem] font-semibold text-white no-underline hover:opacity-92 hover:bg-[#1ed760]"
               >
                 GenreSense
+              </a>
+              <a
+                href="https://echo-ai-support.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-md bg-[#312e81] px-5 py-2.5 text-[0.95rem] font-semibold text-[#ddd6fe] no-underline hover:opacity-92 hover:text-white"
+              >
+                Echo AI
               </a>
               <a
                 href="https://app.powerbi.com/view?r=eyJrIjoiYTJjZmYxNDQtODRmNC00YmZjLWI0ZDQtZTYwMGVmNzMzZTFhIiwidCI6IjA1YjVmMDhmLTdkZWQtNDNjNS1iZTNmLWFmMDQyMDcwNzQxNCJ9"
