@@ -1,0 +1,39 @@
+{
+  "description": "Capability map for existing hosted connectors. No credentials, automatic permissions or network endpoints.",
+  "review": {
+    "source": "Only the Drive items explicitly identified by the owner",
+    "google_drive": [
+      "get_file_metadata",
+      "list_file_revisions",
+      "export_file",
+      "fetch"
+    ],
+    "export_mime": "text/markdown",
+    "github": [
+      "get_repo",
+      "fetch_commit",
+      "fetch_file"
+    ],
+    "adapter": "scripts/review.py",
+    "allow_remote_writes": false
+  },
+  "release": {
+    "requires": "Direct user approval for this reviewed revision, SHA-256 and target blog URL, resolved from private conversation",
+    "plan": "scripts/preflight.mjs",
+    "repository_full_name": "ChibuikeOD/Portfolio",
+    "branch": "main",
+    "file": "vercel/published/{slug}--{sha256_first_16}.json",
+    "operation": "add one file if absent",
+    "github": [
+      "create_blob",
+      "create_tree",
+      "create_commit",
+      "update_ref"
+    ],
+    "force": false,
+    "vercel": [
+      "get_deployment"
+    ],
+    "origin": "https://chibuikesportfolio.vercel.app/research/"
+  }
+}

@@ -53,3 +53,18 @@
   .inner, .main { width: calc(100% - 32px); }
   .inner { gap: 10px; }
 }
+
+.entry + .entry { margin-top: 20px; }
+.entry, .article { overflow-wrap: anywhere; }
+.prose { font-size: 1.075rem; line-height: 1.8; }
+.prose p, .prose pre, .prose table, .prose blockquote, .prose hr, .prose > ul, .prose > ol { margin: 1.2em 0; }
+.prose h3, .prose h4, .prose h5, .prose h6 { margin-top: 1.4em; font-weight: 700; }
+.prose ul, .prose ol { list-style: disc; padding-left: 1.5em; }
+.prose ol { list-style: decimal; }
+.prose blockquote { border-left: 3px solid var(--accent); padding-left: 1.2em; color: var(--muted); }
+.prose img { display: block; max-width: 100%; height: auto; margin: 1.6em auto; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose pre, .prose code { font-size: .95em; background: #ebece4; border-radius: 4px; }
+.prose pre { padding: 1em; overflow-x: auto; }
+.prose table { display: block; overflow-x: auto; text-align: left; }
+.prose th, .prose td { padding: .4em .8em; border: 1px solid var(--line); }

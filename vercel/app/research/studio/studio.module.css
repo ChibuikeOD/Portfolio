@@ -1,0 +1,155 @@
+.editor,
+.panel {
+  max-width: 710px;
+}
+.editor h1 {
+  font:
+    400 clamp(3rem, 8vw, 5rem)/1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 14px 0 20px;
+}
+.editor fieldset {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+.editor label,
+.confirm {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.editor input,
+.editor textarea {
+  background: #fffefa;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #b2c1b9;
+  width: 100%;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.editor textarea {
+  resize: vertical;
+}
+.source,
+.hash {
+  font-family: ui-monospace, monospace;
+}
+.editor .source {
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+.row {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+}
+.panel {
+  background: #fffcf5;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.panel h2 {
+  font:
+    400 1.85rem/1.1 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.panel p:not(:first-child),
+.panel ul,
+.editor fieldset > p {
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.panel .hash {
+  font-size: 0.82rem !important;
+}
+.panel li + li {
+  margin-top: 6px;
+}
+article + .panel,
+.panel + .panel {
+  margin-top: 36px;
+}
+.actions,
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.confirm {
+  flex-wrap: nowrap;
+}
+.confirm input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.primary,
+.secondary,
+.editor .file {
+  display: inline-block;
+  cursor: pointer;
+  justify-self: start;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: var(--accent);
+}
+.primary {
+  color: white;
+  background: var(--accent);
+}
+.primary:hover {
+  background: var(--ink);
+}
+.secondary:hover,
+.file:hover {
+  background: #ecf0e8;
+}
+.file {
+  position: relative;
+  overflow: hidden;
+}
+.file input {
+  opacity: 0;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+}
+.editor :focus-visible,
+.file:focus-within,
+.panel :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.editor fieldset > .error {
+  color: #962b19;
+  font-weight: 600;
+}
+@media (max-width: 620px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .panel,
+  .secondary {
+    display: none;
+  }
+}

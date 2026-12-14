@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Blog"
+  short_description: "Review a private draft and release only the approved version"
+  default_prompt: "Use $research-blog to prepare a private review for Chib’s research notebook. Stop before publication."
